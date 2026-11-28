@@ -9,7 +9,7 @@ If a is a list, the names of a are applied to the output."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">matsbyname</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,7 +54,7 @@ If <code>a</code> is a list, the names of <code>a</code> are applied to the outp
 <span>  <span class="va">FUN</span>,</span>
 <span>  <span class="va">a</span>,</span>
 <span>  .FUNdots <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  rowcoltypes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"transpose"</span>, <span class="st">"row"</span>, <span class="st">"col"</span>, <span class="st">"none"</span><span class="op">)</span></span>
+<span>  rowcoltypes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"both"</span>, <span class="st">"transpose"</span>, <span class="st">"row"</span>, <span class="st">"col"</span>, <span class="st">"none"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -91,7 +91,7 @@ to be applied along the list that is <code>a</code>.</p></li>
 </ul><p>The length of the first dimension of <code>.FUNdots</code> is the number of arguments supplied to <code>FUN</code>.
 The length of the second dimension of <code>.FUNdots</code> must be equal to the length of <code>a</code>.</p>
 <p>See <code><a href="prepare_.FUNdots.html">prepare_.FUNdots()</a></code> for more details on the <code>.FUNdots</code> argument.</p>
-<p>Options for the <code>rowcoltypes</code> argument are:</p><ul><li><p>"all": transfer both row and column types of <code>a</code> directly to output.</p></li>
+<p>Options for the <code>rowcoltypes</code> argument are:</p><ul><li><p>"both": transfer both row and column types of <code>a</code> directly to output.</p></li>
 <li><p>"transpose": rowtype of <code>a</code> becomes coltype of output; coltype of <code>a</code> becomes rowtype of output. "transpose" is helpful for <code>FUN</code>s that transpose <code>a</code> upon output.</p></li>
 <li><p>"row": rowtype of <code>a</code> becomes both rowtype and coltype of output.</p></li>
 <li><p>"col": coltype of <code>a</code> becomes both rowtype and coltype of output.</p></li>

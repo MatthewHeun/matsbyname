@@ -10,6 +10,8 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
+## matsbyname 0.6.16 (2026-11-28) 
+
 * Better documentation for `select_rowcol_piece_byname()`.
 * New function `selector_byname()` creates a selector
   matrix with `1`s for non-zero elements of a matrix
@@ -26,6 +28,9 @@ which always resolves to the latest release.
 * Fixed a bug in `mat_from_store_byname()` in which
   the sense of the return matrix could be transposed.
 * Improved error message in `mat_from_store_byname()`
+* New tests for new features.
+    - Now up to 2249 tests, all passing.
+    - Test coverage remains at 100%.
 
 
 ## matsbyname 0.6.15 (2026-09-26) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22978706.svg)](https://doi.org/10.5281/zenodo.22978706)

@@ -11,7 +11,7 @@ See details for more information."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">matsbyname</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,7 @@ See details for more information.</p>
 <span>  <span class="va">FUN</span>,</span>
 <span>  <span class="va">...</span>,</span>
 <span>  .FUNdots <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  match_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"matmult"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
+<span>  match_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rowsmatchrowscolsmatchcols"</span>, <span class="st">"matmult"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  set_rowcoltypes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .organize <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .summarise <span class="op">=</span> <span class="cn">FALSE</span></span>
@@ -81,9 +81,9 @@ See details for more information.</p>
 
 
 <dt id="arg-match-type">match_type<a class="anchor" aria-label="anchor" href="#arg-match-type"></a></dt>
-<dd><p>One of "all", "matmult", or "none".
+<dd><p>One of "rowsmatchrowscolsmatchcols", "matmult", or "none".
 When <code>...</code> are matrices,
-"all" (the default) indicates that
+"rowsmatchrowscolsmatchcols" (the default) indicates that
 rowtypes of all <code>...</code> matrices must match and
 coltypes of all <code>...</code> matrices must match.
 If "matmult",
