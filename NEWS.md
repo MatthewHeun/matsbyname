@@ -10,11 +10,31 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
-## matsbyname 0.6.15 (2026-09-26)
+## matsbyname 0.6.16 (2026-11-28) 
+
+* Better documentation for `select_rowcol_piece_byname()`.
+* New function `selector_byname()` creates a selector
+  matrix with `1`s for non-zero elements of a matrix
+  and `0`s for zero (within tolerance) elements of a matrix.
+* New function `outerproduct_byname()` calculates
+  outer products of matrix objects.
+* Changed strings in various `*apply_byname()` functions.
+  In `binaryapply_byname()`, `matchtype = "all"` is renamed to 
+  `"matchtype = rowsmatchrowscolsmatchcols"`.
+  In `unaryapply_byname()`, `rowcoltypes = "all"` is renamed to
+  `rowcoltypes = "both"`.
+  The new strings are more descriptive of the ways to
+  match row and column types.
+* Fixed a bug in `mat_from_store_byname()` in which
+  the sense of the return matrix could be transposed.
+* Improved error message in `mat_from_store_byname()`
+
+
+## matsbyname 0.6.15 (2026-09-26) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22978706.svg)](https://doi.org/10.5281/zenodo.22978706)
 
 * New function `mat_from_store_byname()` creates matrices
   from a "store" according to matching rules for row and column names.
-* `vec_from_store_byname()` now deprecated in favor of 
+* `vec_from_store_byname()` is now deprecated in favor of 
   `mat_from_store_byname()`.
   `mat_from_store_byname()` is a drop-in replacement for 
   `vec_from_store_byname()` when argument `v` is a column vector.

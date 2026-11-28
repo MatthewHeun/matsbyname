@@ -13,7 +13,7 @@ The names of list elements of a are applied to the output."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">matsbyname</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,7 +61,7 @@ The names of list elements of <code>a</code> are applied to the output.</p>
 <span>  <span class="va">a</span>,</span>
 <span>  <span class="va">b</span>,</span>
 <span>  .FUNdots <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  match_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"all"</span>, <span class="st">"matmult"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
+<span>  match_type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"rowsmatchrowscolsmatchcols"</span>, <span class="st">"matmult"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  set_rowcoltypes <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  .organize <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -90,7 +90,7 @@ The names of list elements of <code>a</code> are applied to the output.</p>
 <dt id="arg-match-type">match_type<a class="anchor" aria-label="anchor" href="#arg-match-type"></a></dt>
 <dd><p>one of "all", "matmult", or "none".
 When both <code>a</code> and <code>b</code> are matrices,
-"all" (the default) indicates that
+"rowsmatchrowscolsmatchcols" (the default) indicates that
 rowtypes of <code>a</code> must match rowtypes of <code>b</code> and
 coltypes of <code>a</code> must match coltypes of <code>b</code>.
 If "matmult",

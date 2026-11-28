@@ -1,22 +1,16 @@
 ## Context
 
-`matsbyname` v0.6.15
-adds new function `mat_from_store_byname()`
-and deprecates its predecessor `vec_from_store_byname()`.
-
-
-## A note about problems at <https://cran.rstudio.com//web/checks/check_results_matsbyname.html>
-
-There is one failure: r-release-macos-x86_64.
-The failure is caused by unavailability of a suggested package: matsindf.
-I believe this failure is caused by a mis-configuration of the 
-testing environment.
-No other environments exhibit that problem.
+`matsbyname` v0.6.16
+adds new functions `select_rowcol_piece_byname()`, 
+`selector_byname()`, and 
+`outerproduct_byname()`;
+fixes a bug in `mat_from_store_byname()`; and 
+improves documentation and error messages.
 
 
 ## Test environments (14 in total) and R CMD check results
 
-* Local macOS installation Tahoe 26.6.2, R4.6.1 (2026-06-24)
+* Local macOS installation Golden Gate 27.2.1, R4.6.2 (2026-10-29)
     * ERRORs: 0
     * WARNINGs: 0
     * NOTEs: 0
@@ -69,11 +63,11 @@ No other environments exhibit that problem.
         * WARNINGs: 0
         * NOTEs: 0  
 * Windows (on win-builder)
-    * `devtools::check_win_release()`, R version 4.6.1 (2026-06-24 ucrt)
+    * `devtools::check_win_release()`, R version 4.6.2 (2026-10-29 ucrt)
         * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
-    * `devtools::check_win_devel()`, R Under development (unstable) (2026-09-21 r90579 ucrt)
+    * `devtools::check_win_devel()`, R Under development (unstable) (2026-11-17 r90926 ucrt)
         * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
@@ -89,5 +83,6 @@ We checked 1 reverse dependencies, comparing R CMD check results across CRAN and
 
  * We saw 0 new problems
  * We failed to check 0 packages
+
 
 
