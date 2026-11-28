@@ -10,7 +10,7 @@ improves documentation and error messages.
 
 ## Test environments (14 in total) and R CMD check results
 
-* Local macOS installation Tahoe 26.6.2, R4.6.2 (2026-10-29)
+* Local macOS installation Golden Gate 27.2.1, R4.6.2 (2026-10-29)
     * ERRORs: 0
     * WARNINGs: 0
     * NOTEs: 0
@@ -63,11 +63,11 @@ improves documentation and error messages.
         * WARNINGs: 0
         * NOTEs: 0  
 * Windows (on win-builder)
-    * `devtools::check_win_release()`, R version 4.6.1 (2026-06-24 ucrt)
+    * `devtools::check_win_release()`, R version 4.6.2 (2026-10-29 ucrt)
         * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
-    * `devtools::check_win_devel()`, R Under development (unstable) (2026-09-21 r90579 ucrt)
+    * `devtools::check_win_devel()`, R Under development (unstable) (2026-11-17 r90926 ucrt)
         * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
@@ -83,5 +83,6 @@ We checked 1 reverse dependencies, comparing R CMD check results across CRAN and
 
  * We saw 0 new problems
  * We failed to check 0 packages
+
 
 
