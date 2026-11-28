@@ -10,7 +10,7 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
-## matsbyname 0.6.16 (2026-11-28) 
+## matsbyname 0.6.16 (2026-11-28) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632441.svg)](https://doi.org/10.5281/zenodo.24632441)
 
 * Better documentation for `select_rowcol_piece_byname()`.
 * New function `selector_byname()` creates a selector
