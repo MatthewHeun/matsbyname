@@ -214,6 +214,9 @@
 - [`organize_args()`](https://matthewheun.github.io/matsbyname/reference/organize_args.md)
   : Organize binary arguments
 
+- [`outerproduct_byname()`](https://matthewheun.github.io/matsbyname/reference/outerproduct_byname.md)
+  : Name-wise outer product of two matrices
+
 - [`pow_byname()`](https://matthewheun.github.io/matsbyname/reference/pow_byname.md)
   : Powers of matrix elements
 
@@ -272,6 +275,9 @@
 
 - [`select_rows_cols_byname()`](https://matthewheun.github.io/matsbyname/reference/select_rows_cols_byname.md)
   : Select (or deselect) rows or columns
+
+- [`selector_byname()`](https://matthewheun.github.io/matsbyname/reference/selector_byname.md)
+  : Create selector matrix
 
 - [`selectzerocols_byname()`](https://matthewheun.github.io/matsbyname/reference/selectzerocols_byname.md)
   : Select zero columns

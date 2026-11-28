@@ -31,12 +31,14 @@ select_rowcol_piece_byname(
 
 - retain:
 
-  The row or column names to be retained. Default is `NULL`, meaning
-  that removal is requested.
+  The row or column names to be retained. May be a string vector, which
+  is interpreted with OR logic. Default is `NULL`, meaning that removal
+  is requested.
 
 - remove:
 
-  The row or column names to be removed. Default is `NULL`, meaning that
+  The row or column names to be removed. May be a string vector, which
+  is interpreted with OR logic. Default is `NULL`, meaning that
   retaining is requested.
 
 - piece:

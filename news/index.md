@@ -1,6 +1,31 @@
 # Changelog
 
-## matsbyname 0.6.15 (2026-09-26)
+## matsbyname 0.6.16 (2026-11-28)
+
+- Better documentation for
+  [`select_rowcol_piece_byname()`](https://matthewheun.github.io/matsbyname/reference/select_rowcol_piece_byname.md).
+- New function
+  [`selector_byname()`](https://matthewheun.github.io/matsbyname/reference/selector_byname.md)
+  creates a selector matrix with `1`s for non-zero elements of a matrix
+  and `0`s for zero (within tolerance) elements of a matrix.
+- New function
+  [`outerproduct_byname()`](https://matthewheun.github.io/matsbyname/reference/outerproduct_byname.md)
+  calculates outer products of matrix objects.
+- Changed strings in various `*apply_byname()` functions. In
+  [`binaryapply_byname()`](https://matthewheun.github.io/matsbyname/reference/binaryapply_byname.md),
+  `matchtype = "all"` is renamed to
+  `"matchtype = rowsmatchrowscolsmatchcols"`. In
+  [`unaryapply_byname()`](https://matthewheun.github.io/matsbyname/reference/unaryapply_byname.md),
+  `rowcoltypes = "all"` is renamed to `rowcoltypes = "both"`. The new
+  strings are more descriptive of the ways to match row and column
+  types.
+- Fixed a bug in
+  [`mat_from_store_byname()`](https://matthewheun.github.io/matsbyname/reference/mat_from_store_byname.md)
+  in which the sense of the return matrix could be transposed.
+- Improved error message in
+  [`mat_from_store_byname()`](https://matthewheun.github.io/matsbyname/reference/mat_from_store_byname.md)
+
+## matsbyname 0.6.15 (2026-09-26) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22978706.svg)](https://doi.org/10.5281/zenodo.22978706)
 
 CRAN release: 2026-09-25
 
@@ -9,7 +34,7 @@ CRAN release: 2026-09-25
   creates matrices from a “store” according to matching rules for row
   and column names.
 - [`vec_from_store_byname()`](https://matthewheun.github.io/matsbyname/reference/vec_from_store_byname.md)
-  now deprecated in favor of
+  is now deprecated in favor of
   [`mat_from_store_byname()`](https://matthewheun.github.io/matsbyname/reference/mat_from_store_byname.md).
   [`mat_from_store_byname()`](https://matthewheun.github.io/matsbyname/reference/mat_from_store_byname.md)
   is a drop-in replacement for

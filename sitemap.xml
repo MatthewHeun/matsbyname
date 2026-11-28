@@ -80,6 +80,7 @@
 <url><loc>https://matthewheun.github.io/matsbyname/reference/ncol_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/nrow_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/organize_args.html</loc></url>
+<url><loc>https://matthewheun.github.io/matsbyname/reference/outerproduct_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/pipe.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/pow_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/prep_vector_arg.html</loc></url>
@@ -100,6 +101,7 @@
 <url><loc>https://matthewheun.github.io/matsbyname/reference/select_rowcol_piece_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/select_rows_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/select_rows_cols_byname.html</loc></url>
+<url><loc>https://matthewheun.github.io/matsbyname/reference/selector_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/selectzerocols_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/selectzerorows_byname.html</loc></url>
 <url><loc>https://matthewheun.github.io/matsbyname/reference/setcolnames_byname.html</loc></url>

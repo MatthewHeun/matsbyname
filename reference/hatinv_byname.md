@@ -26,8 +26,8 @@ hatinv_byname(v, keep = NULL, inf_becomes = .Machine$double.xmax)
 
 - keep:
 
-  See
-  [`hatize_byname()`](https://matthewheun.github.io/matsbyname/reference/hatize_byname.md).
+  One of "rownames" or "colnames" or `NULL`. If `NULL`, the default,
+  names are kept from the dimension that is not size 1.
 
 - inf_becomes:
 

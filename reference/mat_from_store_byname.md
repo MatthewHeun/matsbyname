@@ -87,18 +87,21 @@ RCLabels::prepositions_list
 
 ## Value
 
-A column vector with names from `a` and values from `v`.
+A version of `v` with the same sense as `v` but with names from `a`'s
+`margin` on `v`'s `margin_v` when `v_piece` matches `v_piece`.
 
 ## Details
 
-The output of this function is a matrix or vector. The names of the
-output rows are taken from the `margin` of `a`. (`a = 1` means rows;
-`a = 2` means columns.) The names of the other dimension of the output
-are taken from `v`, but not `margin`. Rather, the names of the other
-dimension of the output are taken from the other dimension of `v`. If
-`margin_v` is `1`, the names of the other dimension of the output are
-taken from columns of `v`. If `margin_v` is `2`, the names of the other
-dimension of the output are taken from rows of `v`.
+The output of this function is a matrix or vector with the same sense as
+`v` but with names of `a`'s `margin` placed on `v`'s `margin_v`
+according to matching rules. The names of the output rows are taken from
+the `margin` of `a`. (`a = 1` means rows; `a = 2` means columns.) The
+names of the other dimension of the output are taken from `v`, but not
+`margin`. Rather, the names of the other dimension of the output are
+taken from the other dimension of `v`. If `margin_v` is `1`, the names
+of the other dimension of the output are taken from columns of `v`. If
+`margin_v` is `2`, the names of the other dimension of the output are
+taken from rows of `v`.
 
 The values of the output matrix are obtained from `v` when `a_piece`
 matches `v_piece` using the `RCLabels` package. The `v_piece`s of `v`'s

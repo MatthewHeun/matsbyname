@@ -21,7 +21,7 @@ performed are:
 ## Usage
 
 ``` r
-organize_args(a, b, match_type = "all", fill)
+organize_args(a, b, match_type = "rowsmatchrowscolsmatchcols", fill)
 ```
 
 ## Arguments
@@ -36,10 +36,11 @@ organize_args(a, b, match_type = "all", fill)
 
 - match_type:
 
-  one of `"all"`, `"matmult"`, `"none"`. When both `a` and `b` are
-  matrices, "`all`" (the default) indicates that rowtypes of `a` must
-  match rowtypes of `b` and coltypes of `a` must match coltypes of `b`.
-  If "`matmult`", coltypes of `a` must match rowtypes of `b`.
+  one of "rowsmatchrowscolsmatchcols", "matmult", or "none". When both
+  `a` and `b` are matrices, "rowsmatchrowscolsmatchcols" (the default)
+  indicates that rowtypes of `a` must match rowtypes of `b` and coltypes
+  of `a` must match coltypes of `b`. If "matmult", coltypes of `a` must
+  match rowtypes of `b`.
 
 - fill:
 

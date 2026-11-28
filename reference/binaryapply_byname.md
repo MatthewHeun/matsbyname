@@ -12,7 +12,7 @@ binaryapply_byname(
   a,
   b,
   .FUNdots = NULL,
-  match_type = c("all", "matmult", "none"),
+  match_type = c("rowsmatchrowscolsmatchcols", "matmult", "none"),
   set_rowcoltypes = TRUE,
   .organize = TRUE
 )
@@ -39,10 +39,10 @@ binaryapply_byname(
 - match_type:
 
   one of "all", "matmult", or "none". When both `a` and `b` are
-  matrices, "all" (the default) indicates that rowtypes of `a` must
-  match rowtypes of `b` and coltypes of `a` must match coltypes of `b`.
-  If "matmult", coltypes of `a` must match rowtypes of `b`. If "none",
-  neither coltypes nor rowtypes are checked.
+  matrices, "rowsmatchrowscolsmatchcols" (the default) indicates that
+  rowtypes of `a` must match rowtypes of `b` and coltypes of `a` must
+  match coltypes of `b`. If "matmult", coltypes of `a` must match
+  rowtypes of `b`. If "none", neither coltypes nor rowtypes are checked.
 
 - set_rowcoltypes:
 

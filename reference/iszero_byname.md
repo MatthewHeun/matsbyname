@@ -1,8 +1,8 @@
 # Test whether this is the zero matrix
 
 Note that this function tests whether the elements of `abs(a)` are
-`<= tol`. The default value for `tol` is `1e-6`. So, you can set
-`tol = 0` to discover if `a` is EXACTLY the zero matrix.
+`<= tol`. So, you can set `tol = 0` to discover if `a` is EXACTLY the
+zero matrix.
 
 ## Usage
 
@@ -19,7 +19,7 @@ iszero_byname(a, tol = 1e-06)
 - tol:
 
   The allowable deviation from 0 for any element. Interpreted as an
-  absolute value.
+  absolute value. Default is 1e-6.
 
 ## Value
 

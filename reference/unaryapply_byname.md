@@ -10,7 +10,7 @@ unaryapply_byname(
   FUN,
   a,
   .FUNdots = NULL,
-  rowcoltypes = c("all", "transpose", "row", "col", "none")
+  rowcoltypes = c("both", "transpose", "row", "col", "none")
 )
 ```
 
@@ -57,7 +57,7 @@ for more details on the `.FUNdots` argument.
 
 Options for the `rowcoltypes` argument are:
 
-- "all": transfer both row and column types of `a` directly to output.
+- "both": transfer both row and column types of `a` directly to output.
 
 - "transpose": rowtype of `a` becomes coltype of output; coltype of `a`
   becomes rowtype of output. "transpose" is helpful for `FUN`s that

@@ -11,7 +11,7 @@ naryapplylogical_byname(
   FUN,
   ...,
   .FUNdots = NULL,
-  match_type = c("all", "matmult", "none"),
+  match_type = c("rowsmatchrowscolsmatchcols", "matmult", "none"),
   set_rowcoltypes = TRUE,
   .organize = TRUE,
   .summarise = FALSE
@@ -35,12 +35,13 @@ naryapplylogical_byname(
 
 - match_type:
 
-  One of "all", "matmult", or "none". When `...` are matrices, "all"
-  (the default) indicates that rowtypes of all `...` matrices must match
-  and coltypes of all `...` matrices must match. If "matmult", the
-  coltype of the first operand must match the rowtype of the second
-  operand for every sequential invocation of `FUN`. If "none", neither
-  coltypes nor rowtypes are checked by
+  One of "rowsmatchrowscolsmatchcols", "matmult", or "none". When `...`
+  are matrices, "rowsmatchrowscolsmatchcols" (the default) indicates
+  that rowtypes of all `...` matrices must match and coltypes of all
+  `...` matrices must match. If "matmult", the coltype of the first
+  operand must match the rowtype of the second operand for every
+  sequential invocation of `FUN`. If "none", neither coltypes nor
+  rowtypes are checked by
   [`naryapply_byname()`](https://matthewheun.github.io/matsbyname/reference/naryapply_byname.md).
 
 - set_rowcoltypes:
