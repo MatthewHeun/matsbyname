@@ -10,6 +10,8 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
+## matsbyname 0.6.16 (2026-11-28) 
+
 * Better documentation for `select_rowcol_piece_byname()`.
 * New function `selector_byname()` creates a selector
   matrix with `1`s for non-zero elements of a matrix

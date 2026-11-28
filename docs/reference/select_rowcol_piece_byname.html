@@ -13,7 +13,7 @@ based on the pieces of row and column labels."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">matsbyname</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,11 +80,13 @@ based on the pieces of row and column labels.</p>
 
 <dt id="arg-retain">retain<a class="anchor" aria-label="anchor" href="#arg-retain"></a></dt>
 <dd><p>The row or column names to be retained.
+May be a string vector, which is interpreted with OR logic.
 Default is <code>NULL</code>, meaning that removal is requested.</p></dd>
 
 
 <dt id="arg-remove">remove<a class="anchor" aria-label="anchor" href="#arg-remove"></a></dt>
 <dd><p>The row or column names to be removed.
+May be a string vector, which is interpreted with OR logic.
 Default is <code>NULL</code>, meaning that retaining is requested.</p></dd>
 
 

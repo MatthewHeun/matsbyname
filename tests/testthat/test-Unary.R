@@ -2162,3 +2162,15 @@ test_that("selector_byname() works as expected for margin = 1 or 2", {
     setrowtype("rows") |> setcoltype("cols")
   expect_equal(res2, expected2)
 })
+
+
+test_that("selector_byname() fails as expected for when margin != 1 or 2", {
+  m <- matrix(c(0, 0, 10,
+                13, 0, 42), byrow = TRUE, 
+              nrow = 2, ncol = 3, dimnames = list(c("r1", "r2"), 
+                                                  c("c1", "c2", "c3"))) |> 
+    setrowtype("rows") |> setcoltype("cols")
+  
+  selector_byname(m, margin = -1) |>
+    expect_error("margin is not 1, 2, or")
+})

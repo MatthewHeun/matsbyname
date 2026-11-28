@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">matsbyname</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.15</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.16</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,10 +41,21 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.6.15" id="matsbyname-0615-2026-09-26">matsbyname 0.6.15 (2026-09-26)<a class="anchor" aria-label="anchor" href="#matsbyname-0615-2026-09-26"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.6.16" id="matsbyname-0616-2026-11-28">matsbyname 0.6.16 (2026-11-28)<a class="anchor" aria-label="anchor" href="#matsbyname-0616-2026-11-28"></a></h2>
+<ul><li>Better documentation for <code><a href="../reference/select_rowcol_piece_byname.html">select_rowcol_piece_byname()</a></code>.</li>
+<li>New function <code><a href="../reference/selector_byname.html">selector_byname()</a></code> creates a selector matrix with <code>1</code>s for non-zero elements of a matrix and <code>0</code>s for zero (within tolerance) elements of a matrix.</li>
+<li>New function <code><a href="../reference/outerproduct_byname.html">outerproduct_byname()</a></code> calculates outer products of matrix objects.</li>
+<li>Changed strings in various <code>*apply_byname()</code> functions. In <code><a href="../reference/binaryapply_byname.html">binaryapply_byname()</a></code>, <code>matchtype = "all"</code> is renamed to <code>"matchtype = rowsmatchrowscolsmatchcols"</code>. In <code><a href="../reference/unaryapply_byname.html">unaryapply_byname()</a></code>, <code>rowcoltypes = "all"</code> is renamed to <code>rowcoltypes = "both"</code>. The new strings are more descriptive of the ways to match row and column types.</li>
+<li>Fixed a bug in <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code> in which the sense of the return matrix could be transposed.</li>
+<li>Improved error message in <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code>
+</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.6.15" id="matsbyname-0615-2026-09-26-doi">matsbyname 0.6.15 (2026-09-26) <a href="https://doi.org/10.5281/zenodo.22978706" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.22978706.svg" alt="DOI"></a>
+<a class="anchor" aria-label="anchor" href="#matsbyname-0615-2026-09-26-doi"></a></h2><p class="text-muted">CRAN release: 2026-09-25</p>
 <ul><li>New function <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code> creates matrices from a “store” according to matching rules for row and column names.</li>
 <li>
-<code><a href="../reference/vec_from_store_byname.html">vec_from_store_byname()</a></code> now deprecated in favor of <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code>. <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code> is a drop-in replacement for <code><a href="../reference/vec_from_store_byname.html">vec_from_store_byname()</a></code> when argument <code>v</code> is a column vector.</li>
+<code><a href="../reference/vec_from_store_byname.html">vec_from_store_byname()</a></code> is now deprecated in favor of <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code>. <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code> is a drop-in replacement for <code><a href="../reference/vec_from_store_byname.html">vec_from_store_byname()</a></code> when argument <code>v</code> is a column vector.</li>
 <li>New tests for new features.
 <ul><li>Now up to 2234 tests, all passing.</li>
 <li>Test coverage remains at 100%.</li>
