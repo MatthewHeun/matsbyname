@@ -21,9 +21,11 @@ select_rowcol_piece_byname(
 \item{a}{A matrix or list of matrices whose rows or columns are to be selected.}
 
 \item{retain}{The row or column names to be retained.
+May be a string vector, which is interpreted with OR logic.
 Default is \code{NULL}, meaning that removal is requested.}
 
 \item{remove}{The row or column names to be removed.
+May be a string vector, which is interpreted with OR logic.
 Default is \code{NULL}, meaning that retaining is requested.}
 
 \item{piece}{The piece of row or column names to be assessed.
