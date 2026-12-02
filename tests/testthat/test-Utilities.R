@@ -1334,6 +1334,36 @@ test_that("clean_byname() works with tolerance for Matrix objects", {
 })
 
 
+test_that("clean_byname() works correctly with zero matrices", {
+  m <- matrix(0, nrow = 3, ncol = 2)
+  # By default, do no cleaning
+  m_clean <- clean_byname(m)
+  expect_equal(nrow(m_clean), 3)
+  expect_equal(ncol(m_clean), 2)
+  # Try forcing the cleaning
+  m_force_clean <- clean_byname(m, force_clean = TRUE)
+  expect_equal(nrow(m_force_clean), 0)
+  expect_equal(ncol(m_force_clean), 0)
+  # Try with a different clean_value
+  n <- matrix(42, nrow = 2, ncol = 3)
+  n_clean <- clean_byname(n, clean_value = 42)
+  expect_equal(nrow(n_clean), 2)
+  expect_equal(ncol(n_clean), 3)
+  n_force_clean <- clean_byname(n, clean_value = 42, force_clean = TRUE)
+  expect_equal(nrow(n_force_clean), 0)
+  expect_equal(ncol(n_force_clean), 0)
+  # Try with a non-clean_value matrix with one row that is clean_value.
+  nz <- matrix(c(-10, -11, 
+                 -10, -10, 
+                 42, 43), byrow = TRUE, nrow = 3, ncol = 2) |> 
+    setrowtype("row") |> setcoltype("col")
+  nz_clean <- clean_byname(nz, clean_value = -10)
+  expect_equal(nz_clean, matrix(c(-10, -11, 
+                                  42, 43), byrow = TRUE, nrow = 2, ncol = 2) |> 
+                 setrowtype("row") |> setcoltype("col"))
+})
+
+
 test_that("iszero_byname() works as expected", {
   m <- matrix(0, nrow = 3, ncol = 2)
   expect_true(iszero_byname(m))

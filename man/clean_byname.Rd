@@ -4,7 +4,13 @@
 \alias{clean_byname}
 \title{Clean (delete) rows or columns of matrices that contain exclusively \code{clean_value}}
 \usage{
-clean_byname(a, margin = c(1, 2), clean_value = 0, tol = 0)
+clean_byname(
+  a,
+  margin = c(1, 2),
+  clean_value = 0,
+  tol = 0,
+  force_clean = FALSE
+)
 }
 \arguments{
 \item{a}{The matrix to be cleaned.}
@@ -18,12 +24,19 @@ Default is \code{0}.}
 
 \item{tol}{The tolerance with which any value is deemed equal to \code{clean_value}.
 Default is \code{0}.}
+
+\item{force_clean}{A boolean that tells whether to force cleaning
+and return a 0-row, 0-column matrix
+when \code{a} contains exclusively \code{clean_value}.
+See details.
+Default is \code{FALSE}.}
 }
 \value{
 A "cleaned" matrix, expunged of rows or columns that contain exclusively \code{clean_value.}
 }
 \description{
-Cleaning is performed when all entries in a row or column or both, depending on the value of \code{margin},
+Cleaning is performed when all entries in a row or column or both,
+depending on the value of \code{margin},
 are within \verb{+/- tol} of \code{clean_value}.
 Internally, values are deemed within +/- of tol when
 \code{abs(x - clean_value) <= tol}.
@@ -32,8 +45,18 @@ Internally, values are deemed within +/- of tol when
 If there is concern about machine precision, you might want to call this function with
 \code{tol = .Machine$double.eps}.
 
-When a row (when \code{margin = 1}) or a column (when \code{margin = 2})
+When a row (\code{margin = 1}) or a column (\code{margin = 2})
 contains exclusively \code{clean_value} (within \code{tol}), the row or column is deleted from the matrix.
+
+If a matrix contains exclusively \code{clean_value},
+it would be deleted if cleaned.
+By default (\code{force_clean = FALSE}),
+no rows or columns are deleted when \code{a}
+contains exclusively \code{clean_value}
+to avoid problems that may come from
+essentially deleting \code{a}.
+To override the default behavior,
+set \code{force_clean = TRUE}.
 }
 \examples{
 m <- matrix(c(-20, 1, -20, 2), nrow = 2, dimnames = list(c("r1", "r2"), c("c1", "c2")))
