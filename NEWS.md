@@ -10,6 +10,18 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
+
+* `clean_byname()` no longer returns a 0-row, 0-column matrix
+  if all values in the matrix are `clean_value`. 
+  By default, the matrix is returned unchanged.
+  This is to avoid effectively deleting the matrix. 
+  To return to the old behavior, set `force_clean = TRUE`.
+  (Default is `force_clean = FALSE`.)
+* New tests for new features.
+    - Now up to 2258 tests, all passing.
+    - Test coverage remains at 100%.
+
+
 ## matsbyname 0.6.16 (2026-11-28) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632441.svg)](https://doi.org/10.5281/zenodo.24632441)
 
 * Better documentation for `select_rowcol_piece_byname()`.
