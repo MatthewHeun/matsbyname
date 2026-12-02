@@ -1527,7 +1527,8 @@ select_rowcol_piece_byname <- function(a,
 
 #' Clean (delete) rows or columns of matrices that contain exclusively `clean_value`
 #' 
-#' Cleaning is performed when all entries in a row or column or both, depending on the value of `margin`,
+#' Cleaning is performed when all entries in a row or column or both, 
+#' depending on the value of `margin`,
 #' are within `+/- tol` of `clean_value`.
 #' Internally, values are deemed within +/- of tol when 
 #' `abs(x - clean_value) <= tol`.
@@ -1535,8 +1536,18 @@ select_rowcol_piece_byname <- function(a,
 #' If there is concern about machine precision, you might want to call this function with 
 #' `tol = .Machine$double.eps`.
 #'
-#' When a row (when `margin = 1`) or a column (when `margin = 2`)
+#' When a row (`margin = 1`) or a column (`margin = 2`)
 #' contains exclusively `clean_value` (within `tol`), the row or column is deleted from the matrix.
+#'
+#' If a matrix contains exclusively `clean_value`, 
+#' it would be deleted if cleaned.
+#' By default (`force_clean = FALSE`), 
+#' no rows or columns are deleted when `a` 
+#' contains exclusively `clean_value`
+#' to avoid problems that may come from
+#' essentially deleting `a`. 
+#' To override the default behavior,
+#' set `force_clean = TRUE`.
 #'
 #' @param a The matrix to be cleaned.
 #' @param margin The dimension over which cleaning should occur, `1` for rows, `2` for columns,
@@ -1546,6 +1557,11 @@ select_rowcol_piece_byname <- function(a,
 #'                    Default is `0`.
 #' @param tol The tolerance with which any value is deemed equal to `clean_value`.
 #'            Default is `0`.
+#' @param force_clean A boolean that tells whether to force cleaning
+#'                    and return a 0-row, 0-column matrix
+#'                    when `a` contains exclusively `clean_value`.
+#'                    See details.
+#'                    Default is `FALSE`.
 #'
 #' @return A "cleaned" matrix, expunged of rows or columns that contain exclusively `clean_value.`
 #' 
@@ -1572,31 +1588,47 @@ select_rowcol_piece_byname <- function(a,
 #' DF2[[1, "m2"]] <- m2
 #' DF2[[2, "m2"]] <- m2
 #' DF2 %>% clean_byname(margin = c(1, 2), clean_value = -20)
-clean_byname <- function(a, margin = c(1, 2), clean_value = 0, tol = 0){
+clean_byname <- function(a, margin = c(1, 2), clean_value = 0, tol = 0, force_clean = FALSE){
   margin <- prep_vector_arg(a, margin)
   clean_value <- prep_vector_arg(a, clean_value)
-  tol = prep_vector_arg(a, tol)
+  tol <- prep_vector_arg(a, tol)
+  force_clean <- prep_vector_arg(a, force_clean)
   
-  clean_func <- function(a, margin, clean_value, tol){
+  clean_func <- function(a, margin, clean_value, tol, force_clean) {
+    if (iszero_byname(a - clean_value, tol = tol) & !force_clean) {
+      # We have a matrix with all clean_values.
+      # Cleaning it will delete it, which often causes problems.
+      # So don't clean it.
+      # Just return the matrix as-is.
+      return(a)
+    }
+    # We have a non-zero matrix OR we are force_clean-ing
     assertthat::assert_that(1 %in% margin | 2 %in% margin, msg = paste("margin =", margin, "in clean_byname(). Must be 1 or 2."))
     out <- a
     if (1 %in% margin) {
       # Want to clean rows. Code below assumes want to clean columns.
       # Transpose and then transpose again before returning.
-      out <- transpose_byname(out) %>% 
-        clean_func(margin = 2, clean_value = clean_value, tol = tol) %>% 
+      out <- transpose_byname(out) |> 
+        clean_func(margin = 2,
+                   clean_value = clean_value, 
+                   tol = tol, 
+                   force_clean = force_clean) |> 
         transpose_byname()
     }
     if (2 %in% margin) {
       keepcols <- apply(out, 2, function(x) {
-        # !all(x == clean_value)
         !all(abs(x - clean_value) <= tol)
       })
       out <- out[ , keepcols, drop = FALSE]
     } 
     return(out)
   }
-  unaryapply_byname(clean_func, a = a, .FUNdots = list(margin = margin, clean_value = clean_value, tol = tol), 
+  unaryapply_byname(clean_func, 
+                    a = a, 
+                    .FUNdots = list(margin = margin, 
+                                    clean_value = clean_value, 
+                                    tol = tol,
+                                    force_clean = force_clean), 
                     rowcoltypes = "both")
 }
 
