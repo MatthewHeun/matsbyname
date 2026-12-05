@@ -32,33 +32,38 @@ switch_notation_byname <- function(a, margin = c(1, 2), from, to, flip = FALSE) 
   from <- prep_vector_arg(a, from)
   to <- prep_vector_arg(a, to)
   flip <- prep_vector_arg(a, flip)
-  switch_func <- function(a_mat, margin, from, to, flip) {
+  switch_func <- function(a_mat, this_margin, this_from, this_to, this_flip) {
     # When we get here, we should have a single matrix a_mat.
-    assertthat::assert_that(all(margin %in% c(1, 2)), msg = paste0("In switch_notation_byname, margin must be 1, 2, or both. ", 
-                                                                   "Found margin = ", paste(margin, collapse = ", ")))
+    assertthat::assert_that(all(this_margin %in% c(1, 2)),
+                            msg = paste0("In switch_notation_byname, margin must be 1, 2, or both. ", 
+                                         "Found margin = ", paste(this_margin, collapse = ", ")))
     
     out <- a_mat
-    if (2 %in% margin) {
+    if (2 %in% this_margin) {
       # Transpose the matrices
       transposed <- matsbyname::transpose_byname(out)
       # re-call with margin = 1 to change from arrow to paren notation on the rows (which are really columns)
-      switched <- switch_notation_byname(transposed, margin = 1, from = from, to = to, flip = flip)
+      # switched <- switch_notation_byname(transposed, margin = 1, from = from, to = to, flip = flip)
+      switched <- switch_func(a_mat = transposed, this_margin = 1, 
+                              this_from = this_from, this_to = this_to, 
+                              this_flip = this_flip)
       # Transpose
       out <- transpose_byname(switched)
     }
-    if (1 %in% margin) {
+    if (1 %in% this_margin) {
       # Get the row names
       old_rownames <- getrownames_byname(out)
       # call func on old row names to create new row names
-      new_rownames <- RCLabels::switch_notation(old_rownames, from = from, to = to, flip = flip)
+      new_rownames <- RCLabels::switch_notation(old_rownames, from = this_from, 
+                                                to = this_to, flip = this_flip)
       # Set row names to the new row names
       out <- setrownames_byname(out, new_rownames)
       # Perform the same transformation on the row type, but only if we had a rowtype in a_mat
       if (!is.null(rowtype(out))) {
         old_rowtype <- rowtype(out)
-        new_rowtype <- RCLabels::switch_notation(old_rowtype, 
-                                                 from = from, to = to, flip = flip)
-        out <- out %>% setrowtype(new_rowtype)
+        new_rowtype <- RCLabels::switch_notation(old_rowtype, from = this_from, 
+                                                 to = this_to, flip = this_flip)
+        out <- out |> setrowtype(new_rowtype)
       }
     }
     # Return the result
@@ -66,7 +71,7 @@ switch_notation_byname <- function(a, margin = c(1, 2), from, to, flip = FALSE) 
   }
 
   unaryapply_byname(switch_func, a, 
-                    .FUNdots = list(margin = margin, from = from, to = to, flip = flip), 
+                    .FUNdots = list(this_margin = margin, this_from = from, this_to = to, this_flip = flip), 
                     # We control row and column types in this function, so 
                     # prevent unaryapply_byname from setting them.
                     rowcoltypes = "none")
