@@ -10,7 +10,7 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
-## matsbyname 1.0.0 (2026-12-07)
+## matsbyname 1.0.0 (2026-12-07) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24958048.svg)](https://doi.org/10.5281/zenodo.24958048)
 
 * Fix a latent inefficiency in `switch_notation_byname()` wherein
   the outer function (`switch_notation_byname()`) was called after transposing the matrix.
