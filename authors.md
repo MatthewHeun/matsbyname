@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/MatthewHeun/matsbyname/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/MatthewHeun/matsbyname/blob/v1.0.0/inst/CITATION)
 
 Matthew Kuperus Heun (2026). matsbyname: An Implementation of Matrix
 Mathematics. R package version 1.0.0
