@@ -44,10 +44,7 @@ a latent inefficiency in `switch_notation_byname()`.
         * WARNINGs: 0
         * NOTEs: 0
     * rhub m1-san (R-devel)
-        * ERRORs: 1
-          ! Failed to build source package Hmisc.
-          This is not my error but rather
-          a mis-configuration of the m1-san test environment.
+        * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
     * rhub macos (R-devel)
@@ -55,10 +52,7 @@ a latent inefficiency in `switch_notation_byname()`.
         * WARNINGs: 0
         * NOTEs: 0
     * rhub macos-arm64 (R-devel)  
-        * ERRORs: 1
-          ERROR: compilation failed for package ‘Hmisc’
-          This is not my error but rather
-          a mis-configuration of the macos-arm64 test environment.
+        * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
     * rhub windows (R-devel)
