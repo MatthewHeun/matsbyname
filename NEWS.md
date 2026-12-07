@@ -14,10 +14,11 @@ which always resolves to the latest release.
   the outer function (`switch_notation_byname()`) was called after transposing the matrix.
   It is possible to call only the inner function `switch_func()`,
   thereby gaining efficiency.
-* `clean_byname()` no longer returns a 0-row, 0-column matrix
+* `clean_byname()` by default no longer returns a 0-row, 0-column matrix
   if all values in the matrix are `clean_value`. 
-  By default, the matrix is returned unchanged.
-  This is to avoid effectively deleting the matrix. 
+  Now, the matrix is returned unchanged by default
+  under those conditions.
+  This change effectively avoids deleting the matrix.
   To return to the old behavior, set `force_clean = TRUE`.
   (Default is `force_clean = FALSE`.)
 * New tests for new features.
