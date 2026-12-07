@@ -10,6 +10,8 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
+## matsbyname 1.0.0 (2026-12-07)
+
 * Fix a latent inefficiency in `switch_notation_byname()` wherein
   the outer function (`switch_notation_byname()`) was called after transposing the matrix.
   It is possible to call only the inner function `switch_func()`,
