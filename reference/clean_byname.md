@@ -8,7 +8,13 @@ depending on the value of `margin`, are within `+/- tol` of
 ## Usage
 
 ``` r
-clean_byname(a, margin = c(1, 2), clean_value = 0, tol = 0)
+clean_byname(
+  a,
+  margin = c(1, 2),
+  clean_value = 0,
+  tol = 0,
+  force_clean = FALSE
+)
 ```
 
 ## Arguments
@@ -31,6 +37,12 @@ clean_byname(a, margin = c(1, 2), clean_value = 0, tol = 0)
   The tolerance with which any value is deemed equal to `clean_value`.
   Default is `0`.
 
+- force_clean:
+
+  A boolean that tells whether to force cleaning and return a 0-row,
+  0-column matrix when `a` contains exclusively `clean_value`. See
+  details. Default is `FALSE`.
+
 ## Value
 
 A "cleaned" matrix, expunged of rows or columns that contain exclusively
@@ -41,9 +53,15 @@ A "cleaned" matrix, expunged of rows or columns that contain exclusively
 If there is concern about machine precision, you might want to call this
 function with `tol = .Machine$double.eps`.
 
-When a row (when `margin = 1`) or a column (when `margin = 2`) contains
+When a row (`margin = 1`) or a column (`margin = 2`) contains
 exclusively `clean_value` (within `tol`), the row or column is deleted
 from the matrix.
+
+If a matrix contains exclusively `clean_value`, it would be deleted if
+cleaned. By default (`force_clean = FALSE`), no rows or columns are
+deleted when `a` contains exclusively `clean_value` to avoid problems
+that may come from essentially deleting `a`. To override the default
+behavior, set `force_clean = TRUE`.
 
 ## Examples
 
