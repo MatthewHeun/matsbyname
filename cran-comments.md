@@ -1,16 +1,19 @@
 ## Context
 
-`matsbyname` v0.6.16
-adds new functions `select_rowcol_piece_byname()`, 
-`selector_byname()`, and 
-`outerproduct_byname()`;
-fixes a bug in `mat_from_store_byname()`; and 
-improves documentation and error messages.
+`matsbyname` v1.0.0
+introduces a very small breaking change, 
+namely that
+`clean_byname()` by default no longer returns a 0-row, 0-column matrix
+if all values in the matrix are `clean_value`. 
+Now, the matrix is returned unchanged by default
+under those conditions.
+It also fixes
+a latent inefficiency in `switch_notation_byname()`.
 
 
 ## Test environments (14 in total) and R CMD check results
 
-* Local macOS installation Golden Gate 27.2.1, R4.6.2 (2026-10-29)
+* Local macOS installation Sequoia 15.7.4, R4.6.2 (2026-10-29)
     * ERRORs: 0
     * WARNINGs: 0
     * NOTEs: 0
@@ -35,7 +38,7 @@ improves documentation and error messages.
         * ERRORs: 0
         * WARNINGs: 0
         * NOTEs: 0
-* rhub via rhub::rhub_check(branch = "release-0.6.15")
+* rhub via rhub::rhub_check(branch = "release-1.0.0")
     * rhub linux (R-devel)
         * ERRORs: 0
         * WARNINGs: 0

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">matsbyname</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.16</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,7 +41,17 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.6.16" id="matsbyname-0616-2026-11-28">matsbyname 0.6.16 (2026-11-28)<a class="anchor" aria-label="anchor" href="#matsbyname-0616-2026-11-28"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.0" id="matsbyname-100-2026-12-07">matsbyname 1.0.0 (2026-12-07)<a class="anchor" aria-label="anchor" href="#matsbyname-100-2026-12-07"></a></h2>
+<ul><li>Fix a latent inefficiency in <code><a href="../reference/switch_notation_byname.html">switch_notation_byname()</a></code> wherein the outer function (<code><a href="../reference/switch_notation_byname.html">switch_notation_byname()</a></code>) was called after transposing the matrix. It is possible to call only the inner function <code>switch_func()</code>, thereby gaining efficiency.</li>
+<li>Breaking change: <code><a href="../reference/clean_byname.html">clean_byname()</a></code> by default no longer returns a 0-row, 0-column matrix if all values in the matrix are <code>clean_value</code>. Now, the matrix is returned unchanged by default under those conditions. This change effectively avoids deleting the matrix. To return to the old behavior, set <code>force_clean = TRUE</code>. (Default is <code>force_clean = FALSE</code>.) This breaking change leads to increasing the version to 1.0.0.</li>
+<li>New tests for new features.
+<ul><li>Now up to 2258 tests, all passing.</li>
+<li>Test coverage remains at 100%.</li>
+</ul></li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.6.16" id="matsbyname-0616-2026-11-28-doi">matsbyname 0.6.16 (2026-11-28) <a href="https://doi.org/10.5281/zenodo.24632441" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24632441.svg" alt="DOI"></a>
+<a class="anchor" aria-label="anchor" href="#matsbyname-0616-2026-11-28-doi"></a></h2><p class="text-muted">CRAN release: 2026-11-28</p>
 <ul><li>Better documentation for <code><a href="../reference/select_rowcol_piece_byname.html">select_rowcol_piece_byname()</a></code>.</li>
 <li>New function <code><a href="../reference/selector_byname.html">selector_byname()</a></code> creates a selector matrix with <code>1</code>s for non-zero elements of a matrix and <code>0</code>s for zero (within tolerance) elements of a matrix.</li>
 <li>New function <code><a href="../reference/outerproduct_byname.html">outerproduct_byname()</a></code> calculates outer products of matrix objects.</li>
@@ -49,6 +59,10 @@
 <li>Fixed a bug in <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code> in which the sense of the return matrix could be transposed.</li>
 <li>Improved error message in <code><a href="../reference/mat_from_store_byname.html">mat_from_store_byname()</a></code>
 </li>
+<li>New tests for new features.
+<ul><li>Now up to 2249 tests, all passing.</li>
+<li>Test coverage remains at 100%.</li>
+</ul></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.6.15" id="matsbyname-0615-2026-09-26-doi">matsbyname 0.6.15 (2026-09-26) <a href="https://doi.org/10.5281/zenodo.22978706" class="external-link"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.22978706.svg" alt="DOI"></a>
