@@ -10,7 +10,28 @@ Cite all releases with DOI
 which always resolves to the latest release.
 
 
-## matsbyname 0.6.16 (2026-11-28) 
+## matsbyname 1.0.0 (2026-12-07)
+
+* Fix a latent inefficiency in `switch_notation_byname()` wherein
+  the outer function (`switch_notation_byname()`) was called after transposing the matrix.
+  It is possible to call only the inner function `switch_func()`,
+  thereby gaining efficiency.
+* Breaking change: 
+  `clean_byname()` by default no longer returns a 0-row, 0-column matrix
+  if all values in the matrix are `clean_value`. 
+  Now, the matrix is returned unchanged by default
+  under those conditions.
+  This change effectively avoids deleting the matrix.
+  To return to the old behavior, set `force_clean = TRUE`.
+  (Default is `force_clean = FALSE`.)
+  This breaking change leads to increasing 
+  the version to 1.0.0.
+* New tests for new features.
+    - Now up to 2258 tests, all passing.
+    - Test coverage remains at 100%.
+
+
+## matsbyname 0.6.16 (2026-11-28) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24632441.svg)](https://doi.org/10.5281/zenodo.24632441)
 
 * Better documentation for `select_rowcol_piece_byname()`.
 * New function `selector_byname()` creates a selector
